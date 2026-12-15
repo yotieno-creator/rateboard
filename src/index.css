@@ -1,0 +1,19 @@
+@import "tailwindcss";
+@theme {
+  --font-display: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Public Sans', ui-sans-serif, system-ui, sans-serif;
+  --color-ink: #12201d; --color-paper: #f4f5f1; --color-line: #dde2d8; --color-mute: #5d6b66;
+  --color-moss: #1f6f5b; --color-moss-dark: #154d40; --color-moss-soft: #e3f0ea;
+  --color-saffron: #e0a82e; --color-up: #17803d; --color-down: #b42318;
+}
+html { scroll-behavior: smooth; }
+body { background: var(--color-paper); color: var(--color-ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, .font-display { font-family: var(--font-display); letter-spacing: -0.015em; }
+.num { font-variant-numeric: tabular-nums; }
+@layer components {
+  .card { @apply rounded-xl border border-line bg-white; }
+  .btn { @apply inline-flex items-center justify-center gap-1.5 rounded-lg border border-line bg-white px-3 py-2 text-sm font-medium text-ink hover:bg-moss-soft focus-visible:outline-2 focus-visible:outline-moss disabled:opacity-50; }
+  .btn-primary { @apply border-moss bg-moss text-white hover:bg-moss-dark; }
+  .input { @apply w-full rounded-lg border border-line bg-white px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-moss; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
